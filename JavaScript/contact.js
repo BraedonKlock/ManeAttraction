@@ -180,7 +180,6 @@ export function contactDisplay() {
         <!-- Footer replacement for contact page -->
         <div style="background: var(--color-cream-light); text-align: center; padding: var(--spacing-md); border-top: 1px solid var(--color-rose-light);">
             <p style="color: var(--color-gray); font-size: 0.9rem;">&copy; 2025 Mane Attraction Hair Design. All rights reserved.</p>
-            <p style="color: var(--color-gray); font-size: 0.85rem; margin-top: var(--spacing-xs);">Crafted with <span style="color: var(--color-rose);">&hearts;</span> for Kendra</p>
         </div>
     `;
 }
