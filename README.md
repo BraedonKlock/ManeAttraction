@@ -52,15 +52,3 @@ scripts/prerenderPages.js       Writes the pre-rendered pages, 404.html and site
 ## Analytics
 
 Cloudflare Web Analytics is added to every page at build time by a small plugin in `vite.config.js`, so local development (`npm run dev`) never sends visits. The site token lives in `CLOUDFLARE_WEB_ANALYTICS_TOKEN` in that file. The `Caddyfile` Content-Security-Policy allows `static.cloudflareinsights.com` (script) and `cloudflareinsights.com` (reports).
-
-## Deployment (Railway)
-
-Railway detects the Vite project, runs `npm run build`, and serves `dist/` with Caddy using the `Caddyfile` in the project root. The `Caddyfile` serves each page's folder, returns `404.html` with a 404 status for unknown paths, and adds security and caching headers. `.railwayignore` keeps `source-photos/`, `node_modules/`, `dist/` and `.git/` out of the upload.
-
-```bash
-railway login
-railway link --project Mane-Attraction --environment production --service frontend
-railway up
-railway domain
-railway domain maneattractionhairdesign.com
-```
