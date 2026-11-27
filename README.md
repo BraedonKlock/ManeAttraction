@@ -41,14 +41,3 @@ public/robots.txt               Crawler rules and sitemap location
 Caddyfile                       Production web server configuration used by Railway
 scripts/prerenderPages.js       Writes the pre-rendered pages, 404.html and sitemap.xml
 ```
-
-## Search Engine Optimization
-
-- Every page has its own URL: `/`, `/about/`, `/services/`, `/bridal/`, `/gallery/`, `/contact/`.
-- `npm run build` pre-renders each page to static HTML with its own title, meta description, canonical link, Open Graph and Twitter tags, and `HairSalon` JSON-LD structured data.
-- `dist/sitemap.xml` is generated on each build; `robots.txt` points crawlers to it.
-- Page titles and descriptions live in `src/seo/pageMetadata.js`. Business details live in `src/constants/businessInformation.js`; `WEBSITE_ORIGIN` must match the live domain.
-
-## Analytics
-
-Cloudflare Web Analytics is added to every page at build time by a small plugin in `vite.config.js`, so local development (`npm run dev`) never sends visits. The site token lives in `CLOUDFLARE_WEB_ANALYTICS_TOKEN` in that file. The `Caddyfile` Content-Security-Policy allows `static.cloudflareinsights.com` (script) and `cloudflareinsights.com` (reports).
