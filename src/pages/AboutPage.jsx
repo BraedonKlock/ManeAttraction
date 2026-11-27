@@ -30,7 +30,7 @@ function StylistJourneySection() {
     <section className="section" style={WHITE_BACKGROUND_STYLE}>
       <div className="about-section">
         <FramedPortraitImage
-          imageSource={buildPhotoPath('kendra2.jpeg')}
+          imageSource={buildPhotoPath('kendra2.webp')}
           alternativeText="Kendra Roney - Professional Hair Stylist"
           revealDirectionClassName="reveal-left"
         />
@@ -82,7 +82,7 @@ function ContinuedLearningSection() {
           </div>
 
           <FramedPortraitImage
-            imageSource={buildPhotoPath('kendra1.jpeg')}
+            imageSource={buildPhotoPath('kendra1.webp')}
             alternativeText="Kendra at Work"
             revealDirectionClassName="reveal-right"
           />
@@ -128,7 +128,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHeroBanner
-        backgroundImageSource={buildPhotoPath('studio.jpeg')}
+        backgroundImageSource={buildPhotoPath('studio.webp')}
         backgroundImageAlternativeText="Mane Attraction Studio"
         minimumHeight="60vh"
         heroLabel="Get to Know"

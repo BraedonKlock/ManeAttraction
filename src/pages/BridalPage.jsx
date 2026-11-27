@@ -71,7 +71,7 @@ function BridalPhilosophySection() {
         </div>
 
         <FramedPortraitImage
-          imageSource={buildPhotoPath('IMG_5791.jpeg')}
+          imageSource={buildPhotoPath('IMG_5791.webp')}
           alternativeText="Bridal Styling"
           revealDirectionClassName="reveal-right"
         />

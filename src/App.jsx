@@ -9,15 +9,17 @@ import LightboxProvider from './context/LightboxProvider';
 import { SiteNavigationContext } from './context/SiteNavigationContext';
 import usePageTransitionNavigation from './hooks/usePageTransitionNavigation';
 import usePreloaderVisibility from './hooks/usePreloaderVisibility';
+import useDocumentHeadTags from './hooks/useDocumentHeadTags';
 import useScrollRevealAnimations from './hooks/useScrollRevealAnimations';
 import { PAGES_WITHOUT_SITE_FOOTER, SITE_PAGE_COMPONENTS } from './pages/sitePageComponents';
 
-export default function App() {
+export default function App({ initialPageName }) {
   const isPreloaderVisible = usePreloaderVisibility();
-  const { displayedPageName, highlightedPageName, transitionPhase, navigateToPage } = usePageTransitionNavigation();
+  const { displayedPageName, highlightedPageName, transitionPhase, navigateToPage } = usePageTransitionNavigation(initialPageName);
   const mainContentElementRef = useRef(null);
 
   useScrollRevealAnimations(mainContentElementRef, displayedPageName);
+  useDocumentHeadTags(displayedPageName);
 
   const siteNavigation = useMemo(
     () => ({ highlightedPageName, navigateToPage }),

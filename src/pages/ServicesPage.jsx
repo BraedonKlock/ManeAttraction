@@ -72,7 +72,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeroBanner
-        backgroundImageSource={buildPhotoPath('services.jpeg')}
+        backgroundImageSource={buildPhotoPath('services.webp')}
         backgroundImageAlternativeText="Services Background"
         minimumHeight="50vh"
         heroLabel="What We Offer"

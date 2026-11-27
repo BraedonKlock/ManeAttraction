@@ -1,10 +1,18 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
+import { resolveSitePageFromPath } from './constants/sitePages';
 import './styles/modern.css';
 
-createRoot(document.getElementById('root')).render(
+const rootElement = document.getElementById('root');
+const applicationElement = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App initialPageName={resolveSitePageFromPath(window.location.pathname)} />
+  </StrictMode>
 );
+
+if (rootElement.hasChildNodes()) {
+  hydrateRoot(rootElement, applicationElement);
+} else {
+  createRoot(rootElement).render(applicationElement);
+}

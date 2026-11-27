@@ -12,7 +12,7 @@ npm run dev
 | Command | Purpose |
 |---------|---------|
 | `npm run dev` | Start the local development server |
-| `npm run build` | Create a production build in `dist/` |
+| `npm run build` | Create a production build in `dist/` with every page pre-rendered to static HTML |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Run ESLint |
 
@@ -31,8 +31,22 @@ src/
 ├── data/                       Page content (services, pricing, hours, gallery images)
 ├── hooks/                      Behaviour hooks (transitions, scroll reveal, dye brush, header)
 ├── pages/                      One component per site page
-├── services/                   Last visited page persistence
+├── seo/                        Page titles, descriptions, social tags and HairSalon structured data
+├── entry-server.jsx            Server render entry used to pre-render pages at build time
 ├── styles/                     Global stylesheet
 └── utilities/                  Small shared helpers
-public/Photos/                  Image assets
+public/Photos/                  Image assets (WebP)
+public/robots.txt               Crawler rules and sitemap location
+scripts/prerenderPages.js       Writes the pre-rendered pages, 404.html and sitemap.xml
 ```
+
+## Search Engine Optimization
+
+- Every page has its own URL: `/`, `/about/`, `/services/`, `/bridal/`, `/gallery/`, `/contact/`.
+- `npm run build` pre-renders each page to static HTML with its own title, meta description, canonical link, Open Graph and Twitter tags, and `HairSalon` JSON-LD structured data.
+- `dist/sitemap.xml` is generated on each build; `robots.txt` points crawlers to it.
+- Page titles and descriptions live in `src/seo/pageMetadata.js`. Business details live in `src/constants/businessInformation.js`; `WEBSITE_ORIGIN` must match the live domain.
+
+## Deployment
+
+Upload the contents of `dist/` to any static host. The host must serve `dist/<page>/index.html` for each page URL and `dist/404.html` for unknown paths, which Netlify, Vercel, Cloudflare Pages and GitHub Pages all do by default.

@@ -32,11 +32,15 @@ export default function SiteFooter() {
           <h4>Get in Touch</h4>
           <div className="contact-item">
             <PhoneIcon iconSize={FOOTER_CONTACT_ICON_SIZE} />
-            <span>{BUSINESS_PHONE_NUMBER}</span>
+            <span>
+              <a href={`tel:${BUSINESS_PHONE_NUMBER}`}>{BUSINESS_PHONE_NUMBER}</a>
+            </span>
           </div>
           <div className="contact-item">
             <EnvelopeIcon iconSize={FOOTER_CONTACT_ICON_SIZE} />
-            <span>{BUSINESS_EMAIL_ADDRESS}</span>
+            <span>
+              <a href={`mailto:${BUSINESS_EMAIL_ADDRESS}`}>{BUSINESS_EMAIL_ADDRESS}</a>
+            </span>
           </div>
           <div className="contact-item">
             <MapPinIcon iconSize={FOOTER_CONTACT_ICON_SIZE} />

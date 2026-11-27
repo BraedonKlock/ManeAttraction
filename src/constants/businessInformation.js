@@ -10,6 +10,20 @@ export const BUSINESS_STREET_ADDRESS = '10 Maple Avenue, Unit 6';
 
 export const BUSINESS_CITY_AND_PROVINCE = 'Smiths Falls, ON';
 
+export const BUSINESS_LOCALITY = 'Smiths Falls';
+
+export const BUSINESS_REGION_CODE = 'ON';
+
+export const BUSINESS_POSTAL_CODE = 'K7A 1Z5';
+
+export const BUSINESS_COUNTRY_CODE = 'CA';
+
+export const BUSINESS_INTERNATIONAL_PHONE_NUMBER = '+1-613-326-1649';
+
+export const STYLIST_FULL_NAME = 'Kendra Roney';
+
+export const WEBSITE_ORIGIN = 'https://maneattractionhairdesign.com';
+
 export const COPYRIGHT_NOTICE = `© 2025 ${BUSINESS_NAME}. All rights reserved.`;
 
 export const ONLINE_BOOKING_URL = 'https://www.vagaro.com/maneattractionhairdesign1';

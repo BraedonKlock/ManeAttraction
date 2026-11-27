@@ -4,13 +4,12 @@ import joinClassNames from '../../utilities/joinClassNames';
 
 export default function CursorFollower() {
   const cursorFollowerElementRef = useRef(null);
-  const { isCursorFollowerSupported, isHoveringInteractiveElement } = useCursorFollower(cursorFollowerElementRef);
+  const isHoveringInteractiveElement = useCursorFollower(cursorFollowerElementRef);
 
   return (
     <div
       ref={cursorFollowerElementRef}
       className={joinClassNames('cursor-follower', isHoveringInteractiveElement && 'active')}
-      style={isCursorFollowerSupported ? undefined : { display: 'none' }}
     />
   );
 }

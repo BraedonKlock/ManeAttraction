@@ -2,10 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ONLINE_BOOKING_URL } from '../../constants/businessInformation';
 import { MOBILE_MENU_CLOSE_ANIMATION_MILLISECONDS } from '../../constants/animationTimings';
 import { BRAND_LOGO_PHOTO_PATH } from '../../constants/photoPaths';
-import { SITE_PAGES } from '../../constants/sitePages';
+import { SITE_PAGES, SITE_PAGE_PATHS } from '../../constants/sitePages';
 import { useSiteNavigation } from '../../context/SiteNavigationContext';
 import useBodyScrollLock from '../../hooks/useBodyScrollLock';
 import useHeaderScrollState from '../../hooks/useHeaderScrollState';
+import isPlainPrimaryClick from '../../utilities/isPlainPrimaryClick';
 import joinClassNames from '../../utilities/joinClassNames';
 import { ArrowRightIcon } from '../icons/SiteIcons';
 import DesktopNavigation from './DesktopNavigation';
@@ -60,6 +61,9 @@ export default function SiteHeader() {
   };
 
   const handleLogoClick = (clickEvent) => {
+    if (!isPlainPrimaryClick(clickEvent)) {
+      return;
+    }
     clickEvent.preventDefault();
     navigateToPage(SITE_PAGES.HOME);
   };
@@ -67,7 +71,7 @@ export default function SiteHeader() {
   return (
     <header id="header" className={joinClassNames(isHeaderScrolled && 'scrolled', isHeaderHidden && 'hidden') || undefined}>
       <div className="header-container">
-        <a href="#" className="logo" onClick={handleLogoClick}>
+        <a href={SITE_PAGE_PATHS[SITE_PAGES.HOME]} className="logo" onClick={handleLogoClick}>
           <img src={BRAND_LOGO_PHOTO_PATH} alt="Mane Attraction Hair Design" />
         </a>
 

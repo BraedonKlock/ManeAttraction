@@ -18,7 +18,7 @@ import {
   GOOGLE_MAPS_EMBED_URL,
 } from '../constants/businessInformation';
 import { buildPhotoPath } from '../constants/photoPaths';
-import { WEEKLY_BUSINESS_HOURS } from '../data/businessHours';
+import { WEEKLY_BUSINESS_HOURS, formatOpeningHoursForDisplay, isClosedAllDay } from '../data/businessHours';
 import joinClassNames from '../utilities/joinClassNames';
 
 const CONTACT_INFO_ICON_SIZE = 24;
@@ -51,14 +51,15 @@ function ContactInformationItem({ IconComponent, itemHeading, itemStyle, childre
 function BusinessHoursTable() {
   return (
     <div className="hours-grid">
-      {WEEKLY_BUSINESS_HOURS.map(({ dayOfWeek, openingHours }) => {
-        const isClosed = openingHours === null;
+      {WEEKLY_BUSINESS_HOURS.map((dailyBusinessHours) => {
+        const { dayOfWeek } = dailyBusinessHours;
+        const isClosed = isClosedAllDay(dailyBusinessHours);
 
         return (
           <div key={dayOfWeek} className="hours-row">
             <span className="hours-day">{dayOfWeek}</span>
             <span className={joinClassNames('hours-time', isClosed && 'hours-closed')}>
-              {isClosed ? 'CLOSED' : openingHours}
+              {isClosed ? 'CLOSED' : formatOpeningHoursForDisplay(dailyBusinessHours)}
             </span>
           </div>
         );
@@ -127,7 +128,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHeroBanner
-        backgroundImageSource={buildPhotoPath('studio4.jpeg')}
+        backgroundImageSource={buildPhotoPath('studio4.webp')}
         backgroundImageAlternativeText="Contact Background"
         minimumHeight="50vh"
         heroLabel="Get in Touch"

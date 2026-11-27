@@ -4,8 +4,7 @@ import {
   PAGE_TRANSITION_EXIT_DURATION_MILLISECONDS,
   PAGE_TRANSITION_EXIT_START_DELAY_MILLISECONDS,
 } from '../constants/animationTimings';
-import { DEFAULT_SITE_PAGE } from '../constants/sitePages';
-import { loadLastVisitedPage, saveLastVisitedPage } from '../services/lastVisitedPageStorage';
+import { SITE_PAGE_PATHS, resolveSitePageFromPath } from '../constants/sitePages';
 
 export const PAGE_TRANSITION_PHASES = Object.freeze({
   IDLE: 'idle',
@@ -13,18 +12,11 @@ export const PAGE_TRANSITION_PHASES = Object.freeze({
   EXITING: 'exiting',
 });
 
-function determineInitialPage() {
-  const initialPageName = loadLastVisitedPage() ?? DEFAULT_SITE_PAGE;
-  saveLastVisitedPage(initialPageName);
-  return initialPageName;
-}
-
 function scrollWindowToTopInstantly() {
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
-export default function usePageTransitionNavigation() {
-  const [initialPageName] = useState(determineInitialPage);
+export default function usePageTransitionNavigation(initialPageName) {
   const [displayedPageName, setDisplayedPageName] = useState(initialPageName);
   const [highlightedPageName, setHighlightedPageName] = useState(initialPageName);
   const [transitionPhase, setTransitionPhase] = useState(PAGE_TRANSITION_PHASES.IDLE);
@@ -39,10 +31,9 @@ export default function usePageTransitionNavigation() {
     pendingTransitionTimeoutsRef.current.push(window.setTimeout(transitionStep, delayMilliseconds));
   }, []);
 
-  const navigateToPage = useCallback(
+  const transitionToPage = useCallback(
     (destinationPageName) => {
       clearPendingTransitionTimeouts();
-      saveLastVisitedPage(destinationPageName);
       setHighlightedPageName(destinationPageName);
       setTransitionPhase(PAGE_TRANSITION_PHASES.COVERING);
 
@@ -60,7 +51,31 @@ export default function usePageTransitionNavigation() {
     [clearPendingTransitionTimeouts, scheduleTransitionStep],
   );
 
-  useEffect(() => clearPendingTransitionTimeouts, [clearPendingTransitionTimeouts]);
+  const navigateToPage = useCallback(
+    (destinationPageName) => {
+      const destinationPath = SITE_PAGE_PATHS[destinationPageName];
+
+      if (window.location.pathname !== destinationPath) {
+        window.history.pushState({ pageName: destinationPageName }, '', destinationPath);
+      }
+
+      transitionToPage(destinationPageName);
+    },
+    [transitionToPage],
+  );
+
+  useEffect(() => {
+    const handleBrowserHistoryNavigation = () => {
+      transitionToPage(resolveSitePageFromPath(window.location.pathname));
+    };
+
+    window.addEventListener('popstate', handleBrowserHistoryNavigation);
+
+    return () => {
+      window.removeEventListener('popstate', handleBrowserHistoryNavigation);
+      clearPendingTransitionTimeouts();
+    };
+  }, [transitionToPage, clearPendingTransitionTimeouts]);
 
   return { displayedPageName, highlightedPageName, transitionPhase, navigateToPage };
 }

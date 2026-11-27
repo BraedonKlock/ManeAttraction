@@ -15,11 +15,11 @@ function isInteractiveElementInHoverRegion(eventTarget) {
 }
 
 export default function useCursorFollower(cursorFollowerElementRef) {
-  const [isCursorFollowerSupported] = useState(() => window.matchMedia(FINE_POINTER_MEDIA_QUERY).matches);
   const [isHoveringInteractiveElement, setIsHoveringInteractiveElement] = useState(false);
 
   useEffect(() => {
     const cursorFollowerElement = cursorFollowerElementRef.current;
+    const isCursorFollowerSupported = window.matchMedia(FINE_POINTER_MEDIA_QUERY).matches;
 
     if (!isCursorFollowerSupported || !cursorFollowerElement) {
       return undefined;
@@ -57,7 +57,7 @@ export default function useCursorFollower(cursorFollowerElementRef) {
       document.removeEventListener('mouseover', handleMouseOver);
       window.cancelAnimationFrame(animationFrameIdentifier);
     };
-  }, [cursorFollowerElementRef, isCursorFollowerSupported]);
+  }, [cursorFollowerElementRef]);
 
-  return { isCursorFollowerSupported, isHoveringInteractiveElement };
+  return isHoveringInteractiveElement;
 }

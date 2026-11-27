@@ -25,7 +25,7 @@ function HomeHeroSection() {
   return (
     <section className="hero">
       <div className="hero-background">
-        <img src={buildPhotoPath('Studio2.jpeg')} alt="Mane Attraction Studio" />
+        <img src={buildPhotoPath('Studio2.webp')} alt="Mane Attraction Studio" />
         <div className="hero-overlay" />
       </div>
 
@@ -49,7 +49,7 @@ function HomeHeroSection() {
 
         <div className="hero-image">
           <div className="hero-image-wrapper">
-            <img src={buildPhotoPath('kendrahome.jpeg')} alt="Kendra - Professional Hair Stylist" />
+            <img src={buildPhotoPath('kendrahome.webp')} alt="Kendra - Professional Hair Stylist" />
           </div>
         </div>
       </div>
@@ -101,7 +101,7 @@ function StylistIntroductionSection() {
     <section className="section">
       <div className="about-section">
         <FramedPortraitImage
-          imageSource={buildPhotoPath('kendra2.jpeg')}
+          imageSource={buildPhotoPath('kendra2.webp')}
           alternativeText="Kendra Roney"
           revealDirectionClassName="reveal-left"
         />

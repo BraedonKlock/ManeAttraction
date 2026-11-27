@@ -11,7 +11,7 @@ export default function GalleryGrid({ galleryImages, isLightboxEnabled = false, 
           className="gallery-item reveal-scale"
           onClick={isLightboxEnabled ? () => openLightboxWithImage(imageSource) : undefined}
         >
-          <img src={imageSource} alt={alternativeText} />
+          <img src={imageSource} alt={alternativeText} loading="lazy" decoding="async" />
           <div className="gallery-overlay">
             <span>View</span>
           </div>
