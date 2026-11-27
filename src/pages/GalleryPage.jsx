@@ -19,8 +19,8 @@ export default function GalleryPage() {
   return (
     <>
       <PageHeroBanner
-        backgroundImageSource={buildPhotoPath('studio.webp')}
-        backgroundImageAlternativeText="Gallery Background"
+        backgroundImageSource={buildPhotoPath('kendra-styling-client.webp')}
+        backgroundImageAlternativeText="Kendra styling a client's hair in the salon"
         minimumHeight="50vh"
         heroLabel="Our Work"
         heroTitle={<span>Gallery</span>}

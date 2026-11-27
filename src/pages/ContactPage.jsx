@@ -128,8 +128,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHeroBanner
-        backgroundImageSource={buildPhotoPath('studio4.webp')}
-        backgroundImageAlternativeText="Contact Background"
+        backgroundImageSource={buildPhotoPath('kendra-salon-chair.webp')}
+        backgroundImageAlternativeText="Kendra relaxing in a styling chair at the salon"
         minimumHeight="50vh"
         heroLabel="Get in Touch"
         heroTitle={

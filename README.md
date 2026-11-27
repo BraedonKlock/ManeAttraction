@@ -36,6 +36,7 @@ src/
 ├── styles/                     Global stylesheet
 └── utilities/                  Small shared helpers
 public/Photos/                  Image assets (WebP)
+source-photos/                  Full-quality originals of the owner and salon photos (not deployed)
 public/robots.txt               Crawler rules and sitemap location
 scripts/prerenderPages.js       Writes the pre-rendered pages, 404.html and sitemap.xml
 ```

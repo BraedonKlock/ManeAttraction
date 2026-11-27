@@ -30,7 +30,7 @@ function StylistJourneySection() {
     <section className="section" style={WHITE_BACKGROUND_STYLE}>
       <div className="about-section">
         <FramedPortraitImage
-          imageSource={buildPhotoPath('kendra2.webp')}
+          imageSource={buildPhotoPath('kendra-brick-wall.webp')}
           alternativeText="Kendra Roney - Professional Hair Stylist"
           revealDirectionClassName="reveal-left"
         />
@@ -82,8 +82,8 @@ function ContinuedLearningSection() {
           </div>
 
           <FramedPortraitImage
-            imageSource={buildPhotoPath('kendra1.webp')}
-            alternativeText="Kendra at Work"
+            imageSource={buildPhotoPath('kendra-black-and-white.webp')}
+            alternativeText="Kendra Roney, hairstylist and owner of Mane Attraction Hair Design"
             revealDirectionClassName="reveal-right"
           />
         </div>
@@ -128,8 +128,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHeroBanner
-        backgroundImageSource={buildPhotoPath('studio.webp')}
-        backgroundImageAlternativeText="Mane Attraction Studio"
+        backgroundImageSource={buildPhotoPath('kendra-outdoor-portrait.webp')}
+        backgroundImageAlternativeText="Kendra Roney smiling outdoors"
         minimumHeight="60vh"
         heroLabel="Get to Know"
         heroTitle={

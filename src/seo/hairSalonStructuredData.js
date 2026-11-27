@@ -87,7 +87,7 @@ export function buildHairSalonStructuredData() {
     description: PAGE_METADATA[SITE_PAGES.HOME].metaDescription,
     url: buildAbsolutePageUrl(SITE_PAGES.HOME),
     logo: BRAND_LOGO_ABSOLUTE_URL,
-    image: [SOCIAL_SHARE_IMAGE.imageUrl, buildAbsoluteUrl('/Photos/studio.webp')],
+    image: [SOCIAL_SHARE_IMAGE.imageUrl, buildAbsoluteUrl('/Photos/salon-interior.webp')],
     telephone: BUSINESS_INTERNATIONAL_PHONE_NUMBER,
     email: BUSINESS_EMAIL_ADDRESS,
     priceRange: BUSINESS_PRICE_RANGE,

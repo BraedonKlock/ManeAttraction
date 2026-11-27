@@ -71,8 +71,8 @@ function BridalPhilosophySection() {
         </div>
 
         <FramedPortraitImage
-          imageSource={buildPhotoPath('IMG_5791.webp')}
-          alternativeText="Bridal Styling"
+          imageSource={buildPhotoPath('kendra-full-length.webp')}
+          alternativeText="Kendra Roney, bridal hairstylist"
           revealDirectionClassName="reveal-right"
         />
       </div>
