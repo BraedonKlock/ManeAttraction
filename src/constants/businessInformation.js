@@ -6,7 +6,7 @@ export const BUSINESS_PHONE_NUMBER = '613-326-1649';
 
 export const BUSINESS_EMAIL_ADDRESS = 'ManeAttractionHairDesign@gmail.com';
 
-export const BUSINESS_STREET_ADDRESS = '10 Maple Avenue, Unit 6';
+export const BUSINESS_STREET_ADDRESS = '10 Maple Avenue, Unit 2';
 
 export const BUSINESS_CITY_AND_PROVINCE = 'Smiths Falls, ON';
 

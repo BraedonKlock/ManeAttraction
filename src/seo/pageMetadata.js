@@ -29,7 +29,7 @@ export const PAGE_METADATA = {
   [SITE_PAGES.CONTACT]: {
     documentTitle: 'Contact & Hours | Mane Attraction Hair Design, Smiths Falls, ON',
     metaDescription:
-      'Visit Mane Attraction Hair Design at 10 Maple Avenue, Unit 6, Smiths Falls, ON. Call 613-326-1649, see business hours, and book your appointment online.',
+      'Visit Mane Attraction Hair Design at 10 Maple Avenue, Unit 2, Smiths Falls, ON. Call 613-326-1649, see business hours, and book your appointment online.',
   },
 };
 
