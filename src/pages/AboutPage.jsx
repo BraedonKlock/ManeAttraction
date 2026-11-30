@@ -25,6 +25,8 @@ const COMMITMENT_STATEMENT_STYLE = {
 const STATISTICS_GRID_STYLE = { marginTop: 'var(--spacing-lg)', maxWidth: '800px' };
 const STATISTIC_VALUE_STYLE = { fontSize: '2.5rem', color: 'var(--color-rose)' };
 
+const HERO_IMAGE_FOCAL_POINT = { desktop: 'center 28%', mobile: '40% center' };
+
 function StylistJourneySection() {
   return (
     <section className="section" style={WHITE_BACKGROUND_STYLE}>
@@ -130,6 +132,7 @@ export default function AboutPage() {
       <PageHeroBanner
         backgroundImageSource={buildPhotoPath('kendra-outdoor-portrait.webp')}
         backgroundImageAlternativeText="Kendra Roney smiling outdoors"
+        backgroundImageFocalPoint={HERO_IMAGE_FOCAL_POINT}
         minimumHeight="60vh"
         heroLabel="Get to Know"
         heroTitle={

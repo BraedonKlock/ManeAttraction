@@ -34,6 +34,8 @@ const PAGE_FOOTER_BAR_STYLE = {
 };
 const PAGE_FOOTER_TEXT_STYLE = { color: 'var(--color-gray)', fontSize: '0.9rem' };
 
+const HERO_IMAGE_FOCAL_POINT = { desktop: 'center 22%', mobile: '78% center' };
+
 function ContactInformationItem({ IconComponent, itemHeading, itemStyle, children }) {
   return (
     <div className="contact-info-item" style={itemStyle}>
@@ -130,6 +132,7 @@ export default function ContactPage() {
       <PageHeroBanner
         backgroundImageSource={buildPhotoPath('kendra-salon-chair.webp')}
         backgroundImageAlternativeText="Kendra relaxing in a styling chair at the salon"
+        backgroundImageFocalPoint={HERO_IMAGE_FOCAL_POINT}
         minimumHeight="50vh"
         heroLabel="Get in Touch"
         heroTitle={

@@ -5,6 +5,7 @@ const CENTERED_HERO_DESCRIPTION_STYLE = { maxWidth: '600px', margin: '0 auto' };
 export default function PageHeroBanner({
   backgroundImageSource,
   backgroundImageAlternativeText,
+  backgroundImageFocalPoint,
   minimumHeight,
   heroLabel,
   heroTitle,
@@ -12,7 +13,15 @@ export default function PageHeroBanner({
 }) {
   return (
     <section className="hero" style={{ minHeight: minimumHeight }}>
-      <div className="hero-background">
+      <div
+        className={backgroundImageFocalPoint ? 'hero-background focal-point-hero-background' : 'hero-background'}
+        style={
+          backgroundImageFocalPoint && {
+            '--desktop-focal-point': backgroundImageFocalPoint.desktop,
+            '--mobile-focal-point': backgroundImageFocalPoint.mobile,
+          }
+        }
+      >
         <img src={backgroundImageSource} alt={backgroundImageAlternativeText} />
         <div className="hero-overlay" />
       </div>

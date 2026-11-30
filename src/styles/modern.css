@@ -487,6 +487,16 @@ button {
     filter: brightness(0.9);
 }
 
+.focal-point-hero-background img {
+    object-position: var(--desktop-focal-point);
+}
+
+@media (max-width: 767px) {
+    .focal-point-hero-background img {
+        object-position: var(--mobile-focal-point);
+    }
+}
+
 .hero-overlay {
     position: absolute;
     inset: 0;
