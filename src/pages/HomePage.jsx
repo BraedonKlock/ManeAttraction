@@ -48,9 +48,11 @@ function HomeHeroSection() {
         </div>
 
         <div className="hero-image">
+          <div className="hero-image-decoration" />
           <div className="hero-image-wrapper">
-            <img src={buildPhotoPath('kendra-salon-portrait.webp')} alt="Kendra - Professional Hair Stylist" />
+            <img src={buildPhotoPath('kendra-salon-portrait-hero.webp')} alt="Kendra - Professional Hair Stylist" />
           </div>
+          <div className="hero-image-decoration" />
         </div>
       </div>
 
